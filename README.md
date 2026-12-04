@@ -1,30 +1,44 @@
-# React + TypeScript + Vite
+# Houssem Bahri — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with **Next.js (App Router)**, **TypeScript** and plain CSS, exported as a static site and deployed to GitHub Pages.
 
-Currently, two official plugins are available:
+## Getting started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static export to ./out
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Editing content
+
+Everything lives in `src/data/`, no component changes needed:
+
+| File | What it holds |
+| --- | --- |
+| `site.ts` | Name, handle, location, availability badge, email, Formspree key, social links |
+| `projects.ts` | Projects (newest first) with dates, stack, store / npm / GitHub links |
+| `tech.ts` | Tech stack groups and the "away from the keyboard" activities |
+
+Project icons go in `src/assets/projects/` and are imported at the top of `projects.ts`.
+
+## Structure
+
+```
+src/
+  app/          layout (fonts, SEO, no-flash theme), page, globals.css
+  components/   Header, Hero, Stack, Projects, About, Contact, Footer, ThemeToggle
+  data/         all the content
+  assets/       project icons
+```
+
+## Deploying to GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+
+1. In the repo: **Settings → Pages → Source → GitHub Actions**.
+2. Push to `main`.
+
+The workflow sets `GITHUB_PAGES=true`, which makes `next.config.ts` serve the site under `/portfolio`. If you deploy to a custom domain or a `username.github.io` repo, remove that `basePath`.
+
+The contact form uses [Formspree](https://formspree.io) (`site.ts → formspreeKey`).
