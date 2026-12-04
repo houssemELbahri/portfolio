@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
-import vegeta from "@/assets/projects/vegeta.webp";
-import copaDelMundo from "@/assets/projects/copadelmundo.webp";
+import dineroo from "@/assets/projects/dineroo.webp";
+import felora from "@/assets/projects/felora.webp";
 import esperoo from "@/assets/projects/esperoo.webp";
 import pointeuse from "@/assets/projects/pointeuse.webp";
 import kafu from "@/assets/projects/kafu.webp";
@@ -20,6 +20,7 @@ export interface Project {
   technologies: string[];
   image?: StaticImageData;
   description: string;
+  inDevelopment?: boolean; // shows an "In development" note instead of store links
   links: {
     appStore?: string;
     googlePlay?: string;
@@ -31,34 +32,48 @@ export interface Project {
 // Newest first. Add a project by adding an object here.
 export const PROJECTS: Project[] = [
   {
-    slug: "vegeta",
-    name: "Vegeta",
-    kind: "game",
-    from: "02/2025",
+    slug: "react-native-device-health",
+    name: "react-native-device-health",
+    kind: "library",
+    from: "11/2026",
     to: "Present",
-    company: "Personal",
-    technologies: ["React Native", "Expo", "Skia", "Reanimated", "Gesture Handler"],
-    image: vegeta,
+    company: "Open source",
+    technologies: ["React Native", "Turbo Modules", "TypeScript", "Objective-C++", "Kotlin"],
     description:
-      "A fast-paced mobile game: tap to keep an astronaut afloat while dodging obstacles in the extreme conditions of Neptune. Built for quick reflexes and high-score chasers.",
+      "A React Native native module built from scratch with the New Architecture (Turbo Modules), with native code in Objective-C++ on iOS and Kotlin on Android.",
     links: {
-      googlePlay: "https://play.google.com/store/apps/details?id=com.elbahri.neptune",
+      npm: "https://www.npmjs.com/package/react-native-device-health",
+      github: "https://github.com/houssemELbahri/react-native-device-health",
     },
   },
   {
-    slug: "copa-del-mundo",
-    name: "Copa Del Mundo",
-    kind: "app",
-    from: "12/2024",
+    slug: "felora",
+    name: "Felora: Cozy Island Resort",
+    kind: "game",
+    from: "11/2026", // TODO: start date
     to: "Present",
     company: "Personal",
-    technologies: ["React Native", "TypeScript", "Reanimated", "Gesture Handler"],
-    image: copaDelMundo,
+    technologies: ["React Native"], // TODO: real stack
+    image: felora,
     description:
-      "A mobile app for football fans that keeps them connected to the world of football in real time.",
+      "A cozy island resort simulation game for mobile, currently in development.",
+    links: {},
+    inDevelopment: true,
+  },
+  {
+    slug: "dineroo",
+    name: "Dineroo",
+    kind: "app",
+    from: "01/2026", // TODO: start date
+    to: "Present",
+    company: "Personal",
+    technologies: ["React Native", "TypeScript"], // TODO: real stack
+    image: dineroo,
+    description:
+      "A personal expense tracker that works with any currency. Add income, expenses and transfers by voice, and see where your money goes.",
     links: {
-      googlePlay:
-        "https://play.google.com/store/apps/details?id=com.elbahri.copaDelMundo.premium",
+      appStore: "", // TODO: App Store link
+      googlePlay: "", // TODO: Google Play link
     },
   },
   {
@@ -75,18 +90,6 @@ export const PROJECTS: Project[] = [
       npm: "https://www.npmjs.com/package/react-native-swipeable-container",
       github: "https://github.com/houssemELbahri/react-native-swipeable-container",
     },
-  },
-  {
-    slug: "bee-bus",
-    name: "Bee Bus",
-    kind: "app",
-    from: "02/2024",
-    to: "Present",
-    company: "Freelance",
-    technologies: ["React Native", "TypeScript", "Redux Toolkit", "Mapbox"],
-    description:
-      "An app for drivers to take on missions and follow predefined routes on an interactive map, with real-time tracking powered by Mapbox.",
-    links: {},
   },
   {
     slug: "esperoo",

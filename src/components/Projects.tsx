@@ -76,7 +76,9 @@ function ProjectCard({ project }: { project: Project }) {
             );
           })
         ) : (
-          <span className="project-private">Private / client project</span>
+          <span className="project-private">
+            {project.inDevelopment ? "In development · coming soon" : "Private / client project"}
+          </span>
         )}
       </div>
     </article>
@@ -91,7 +93,7 @@ export function Projects() {
           <p className="section-index">02</p>
           <h2 className="section-title">Projects I worked on</h2>
           <p className="section-sub">
-            Apps on the App Store and Google Play, a game, and an open-source library, newest first.
+            Apps on the App Store and Google Play, a game in development, and open-source libraries, newest first.
           </p>
         </div>
 
