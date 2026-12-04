@@ -1,21 +1,28 @@
 export const SITE = {
   name: "Houssem Bahri",
+  firstName: "Houssem",
   handle: "@ElBahri",
-  role: "Front-end & mobile developer",
+  role: "Mobile engineer",
   location: "Nabeul, Tunisia",
-  // Badge above the hero title. Set to "" to hide it.
+  // Badge in the hero. Set to "" to hide it.
   availability: "Open to freelance projects",
-  email: "", // optional: add your email to show a mailto link in the contact section
+  email: "", // optional: shows a mailto link on the About page
   formspreeKey: "xoqgqqvq",
   description:
-    "Houssem Bahri (@ElBahri) — front-end and mobile developer from Nabeul, Tunisia, building iOS and Android apps with React Native.",
+    "Houssem Bahri (@ElBahri) — mobile engineer from Nabeul, Tunisia, building iOS and Android apps with React Native.",
   url: "https://houssemelbahri.github.io/portfolio/",
+  startYear: 2020, // first year shipping mobile apps
 };
 
 export const SOCIALS = [
-  { name: "GitHub", href: "https://github.com/houssemELbahri", icon: "github" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/houssem-bahri", icon: "linkedin" },
-  { name: "X / Twitter", href: "https://twitter.com/el__Bahri", icon: "x" },
-] as const;
+  { name: "GitHub", href: "https://github.com/houssemELbahri" },
+  { name: "LinkedIn", href: "https://linkedin.com/in/houssem-bahri" },
+  { name: "X / Twitter", href: "https://twitter.com/el__Bahri" },
+];
 
-export type SocialIcon = (typeof SOCIALS)[number]["icon"];
+export const NAV = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "Journal", href: "/journal" },
+  { label: "About", href: "/about" },
+];

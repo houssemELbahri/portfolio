@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Header } from "@/components/Header";
 import { SITE } from "@/data/site";
 import "./globals.css";
 
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: `${SITE.name} — ${SITE.role}`,
+  title: {
+    default: `${SITE.name} — ${SITE.role}`,
+    template: `%s — ${SITE.name}`,
+  },
   description: SITE.description,
   openGraph: {
     title: `${SITE.name} — ${SITE.role}`,
@@ -21,39 +24,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b10" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-  ],
+  themeColor: "#F4F3EF",
 };
-
-// Runs before first paint so there is no flash of the wrong theme.
-const themeScript = `
-(function () {
-  try {
-    var t = localStorage.getItem("theme");
-    if (t !== "light" && t !== "dark") {
-      t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    }
-    document.documentElement.dataset.theme = t;
-  } catch (e) {
-    document.documentElement.dataset.theme = "dark";
-  }
-})();
-`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${sans.variable} ${display.variable} ${mono.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
+        <Header />
+        <main>{children}</main>
+      </body>
     </html>
   );
 }
