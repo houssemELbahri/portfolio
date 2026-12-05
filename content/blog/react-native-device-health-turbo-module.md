@@ -13,7 +13,7 @@ A phone that is hot, low on memory or in Low Power Mode still runs your React Na
 
 The native platforms report all of this. iOS posts thermal, power and memory notifications. Android has thermal listeners, power-save broadcasts and trim-memory callbacks. React Native gives you none of it out of the box, so JavaScript can't react.
 
-I had a second reason. I'd used React Native for years but the native side stayed a black box. Every time I read about the New Architecture, I forgot it a week later. So I built **react-native-device-health** from scratch: one real Turbo Module, written by hand on iOS and Android, published to npm.
+To fix that, I built **react-native-device-health** from scratch: one real Turbo Module, written by hand on iOS and Android, published to npm.
 
 ## The solution: device health as a hook
 
@@ -76,98 +76,79 @@ A few rules came out of this:
 - **iOS sends a single memory warning**, so it always maps to `critical`. Android's finer levels map to `low` or `critical`.
 - **Web gets a fallback** that throws a clear `NOT_SUPPORTED` error instead of crashing on a missing module.
 
-## Implementation
+## Using it in your app
 
-On the TypeScript side, the library has three layers: the spec, a typed wrapper and the hook. The native modules on iOS and Android implement the spec.
+### Install
 
-### 1. The spec
-
-Everything starts from one file. Codegen reads it and generates the native base classes both platforms must implement.
-
-```ts src/NativeDeviceHealth.ts
-export interface Spec extends TurboModule {
-  getThermalState(): string;
-  isLowPowerMode(): boolean;
-  getStorageInfo(): Promise<StorageInfo>;
-  getCacheSize(): Promise<number>;
-  clearCache(): Promise<void>;
-  getSnapshot(): Promise<DeviceSnapshot>;
-  readonly onThermalChange: CodegenTypes.EventEmitter<string>;
-  readonly onLowPowerModeChange: CodegenTypes.EventEmitter<boolean>;
-  readonly onMemoryWarning: CodegenTypes.EventEmitter<string>;
-}
-
-export default TurboModuleRegistry.getEnforcing<Spec>('DeviceHealth');
+```sh
+npm install react-native-device-health
+cd ios && pod install
 ```
 
-The `readonly` event emitters are the modern way to send events: Codegen generates an `emitOn…` method on each platform.
+It needs React Native's New Architecture. Expo apps need a development build.
 
-Methods that read a flag are sync, because they return instantly. Methods that touch the disk return a promise, so the native side can run them off the JS thread.
+### React to the device with the hook
 
-### 2. A typed wrapper
+`useDeviceHealth` gives you live values that update on their own. Here a screen frees memory when the system warns it:
 
-The spec uses plain `string` values, because that's what Codegen understands. The wrapper narrows them to literal types and exposes one function per event:
+```tsx
+import { useEffect } from 'react';
+import { useDeviceHealth } from 'react-native-device-health';
 
-```ts src/deviceHealth.native.ts
-export type ThermalState = 'nominal' | 'fair' | 'serious' | 'critical';
-export type MemoryWarningLevel = 'low' | 'critical';
-
-export function getThermalState(): ThermalState {
-  return NativeDeviceHealth.getThermalState() as ThermalState;
-}
-
-export function addThermalStateListener(
-  listener: (state: ThermalState) => void
-): EventSubscription {
-  return NativeDeviceHealth.onThermalChange((state) =>
-    listener(state as ThermalState)
-  );
-}
-
-export function addMemoryWarningListener(
-  listener: (level: MemoryWarningLevel) => void
-): EventSubscription {
-  return NativeDeviceHealth.onMemoryWarning((level) =>
-    listener(level as MemoryWarningLevel)
-  );
-}
-```
-
-The wrapper lives in `deviceHealth.native.ts`. A twin file, `deviceHealth.ts`, is picked on web and throws a clear `NOT_SUPPORTED` error instead of crashing on a missing native module.
-
-### 3. The hook
-
-`useDeviceHealth` reads the current values, subscribes to the three events and refreshes when the app comes back to the foreground, because events can be missed while it's in the background.
-
-```ts src/useDeviceHealth.ts
-export function useDeviceHealth(): DeviceHealthState {
-  const [thermal, setThermal] = useState(getThermalState);
-  const [lowPowerMode, setLowPowerMode] = useState(isLowPowerMode);
-  const [lastMemoryWarning, setLastMemoryWarning] =
-    useState<MemoryWarning | null>(null);
+function GalleryScreen() {
+  const { thermal, lowPowerMode, lastMemoryWarning } = useDeviceHealth();
 
   useEffect(() => {
-    const subscriptions = [
-      addThermalStateListener(setThermal),
-      addLowPowerModeListener(setLowPowerMode),
-      addMemoryWarningListener((level) =>
-        setLastMemoryWarning({ level, timestamp: Date.now() })
-      ),
-      AppState.addEventListener('change', (state) => {
-        if (state === 'active') {
-          setThermal(getThermalState());
-          setLowPowerMode(isLowPowerMode());
-        }
-      }),
-    ];
-    return () => subscriptions.forEach((s) => s.remove());
-  }, []);
+    if (lastMemoryWarning?.level === 'critical') {
+      imageCache.clear();
+    }
+  }, [lastMemoryWarning]);
 
-  return { thermal, lowPowerMode, lastMemoryWarning };
+  const animate = thermal === 'nominal' && !lowPowerMode;
+
+  return <Gallery animated={animate} />;
 }
 ```
 
-Passing `getThermalState` to `useState` without calling it makes the first read lazy: it runs once, on the first render only.
+### Check storage and clean the cache
+
+The async functions read the disk off the JS thread, so they're safe to call from anywhere:
+
+```ts
+import { getStorageInfo, clearCache } from 'react-native-device-health';
+
+async function freeSpaceIfNeeded() {
+  const { free } = await getStorageInfo();
+  if (free < 500 * 1024 * 1024) {
+    await clearCache();
+  }
+}
+```
+
+### Attach device state to bug reports
+
+`getSnapshot()` returns thermal state, power mode, storage and cache size in one call:
+
+```ts
+import { getSnapshot } from 'react-native-device-health';
+
+const snapshot = await getSnapshot();
+analytics.track('playback_error', snapshot);
+```
+
+### Listen outside React
+
+In a service or a store, use the listeners directly and remove them when you're done:
+
+```ts
+import { addThermalStateListener } from 'react-native-device-health';
+
+const subscription = addThermalStateListener((state) => {
+  if (state === 'critical') downloader.pause();
+});
+
+subscription.remove();
+```
 
 ## What I learned and what's next
 
@@ -179,15 +160,6 @@ Building one module by hand taught me more than months of reading about the New 
 - **Sync is for instant work only.** Anything that touches the disk or network returns a promise.
 
 Next, I'll add a Swift adapter on iOS, write tests and rebuild the library with Expo Modules and Nitro to compare them.
-
-### Try it
-
-```sh
-npm install react-native-device-health
-cd ios && pod install
-```
-
-It needs React Native's New Architecture. Expo apps need a development build.
 
 - [npm package](https://www.npmjs.com/package/react-native-device-health)
 - [GitHub repository](https://github.com/houssemELbahri/react-native-device-health)
