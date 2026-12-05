@@ -12,9 +12,10 @@ export function Footer({ cta = true }: { cta?: boolean }) {
         </div>
       )}
       <div className="footer-bar">
-        <span>
-          © {new Date().getFullYear()} {SITE.name} · {SITE.location}
-        </span>
+        <span>Copyright © {new Date().getFullYear()} | All rights reserved.</span>
+        <a href="#top" className="footer-top">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

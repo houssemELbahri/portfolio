@@ -5,7 +5,7 @@ import { BookIcon, ChatIcon, GridIcon, PersonIcon } from "./Icons";
 
 /** The hero phone: the portfolio as a home screen. */
 export function PhoneHome() {
-  const building = PROJECTS.find((p) => p.inDevelopment);
+  const building = PROJECTS.find((p) => p.nowBuilding || p.inDevelopment);
   // Apps and games first, libraries last.
   const apps = [...PROJECTS.filter((p) => p.kind !== "library"), ...PROJECTS.filter((p) => p.kind === "library")];
 
@@ -16,7 +16,7 @@ export function PhoneHome() {
 
         {building && (
           <Link href={`/work/${building.slug}`} className="widget">
-            <span className="widget-label">Now building</span>
+            <span className="widget-label">{building.inDevelopment ? "Now building" : "Just launched"}</span>
             <span className="widget-row">
               <AppIcon project={building} size={44} />
               <span className="widget-text">

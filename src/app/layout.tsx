@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable} ${script.variable}`}>
-      <body>
+      <body id="top">
         <Header />
         <main>{children}</main>
       </body>

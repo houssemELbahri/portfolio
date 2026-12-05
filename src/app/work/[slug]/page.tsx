@@ -76,6 +76,7 @@ export default async function ProjectPage({ params }: Props) {
                 </a>
               )}
               {project.inDevelopment && <span className="pill mono">Coming soon</span>}
+              {project.comingSoon && <span className="pill mono">{project.comingSoon}</span>}
             </div>
           </div>
         </div>

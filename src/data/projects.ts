@@ -32,6 +32,8 @@ export interface Project {
   tint: string; // card background colour
   featured?: boolean; // shown on the home page
   inDevelopment?: boolean;
+  nowBuilding?: boolean; // shown in the "Now building / Just launched" widget on the home phone
+  comingSoon?: string; // e.g. "Android coming soon", shown on the project page
   links: {
     appStore?: string;
     googlePlay?: string;
@@ -79,21 +81,24 @@ export const PROJECTS: Project[] = [
     company: "Personal",
     tagline: "A cozy island resort simulation game.",
     description: "A cozy island resort simulation game for mobile.",
-    technologies: ["React Native"], // TODO: real stack
-    platforms: ["iOS", "Android"],
+    technologies: ["React Native", "Expo", "React Native Skia", "Supabase", "RevenueCat"],
+    platforms: ["iOS"],
     category: "Simulation game",
     role: "Design & development",
     image: felora,
     tint: "#FDE7D6",
     featured: true,
-    inDevelopment: true,
-    links: {},
+    nowBuilding: true,
+    comingSoon: "Android coming soon",
+    links: {
+      appStore: "https://apps.apple.com/tn/app/felora-cozy-island-resort/id6837716490",
+    },
   },
   {
     slug: "dineroo",
     name: "Dineroo",
     kind: "app",
-    from: "01/2026", // TODO: start date
+    from: "04/2026",
     to: "Present",
     company: "Personal",
     tagline: "Track your money in any currency, by voice.",
@@ -106,7 +111,7 @@ export const PROJECTS: Project[] = [
       { title: "Voice input", text: "Say it, and Dineroo logs income, expenses and transfers." },
       { title: "Any currency", text: "Not just dinars: track money in whatever currency you use." },
     ],
-    technologies: ["React Native", "TypeScript"], // TODO: real stack
+    technologies: ["React Native", "Expo", "TypeScript", "Supabase"],
     platforms: ["iOS", "Android"],
     category: "Finance",
     role: "Design & development",
@@ -114,8 +119,8 @@ export const PROJECTS: Project[] = [
     tint: "#E9F0DF",
     featured: true,
     links: {
-      appStore: "", // TODO: App Store link
-      googlePlay: "", // TODO: Google Play link
+      appStore: "https://apps.apple.com/tn/app/dineroo/id6765946695",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.elbahri.dineroo",
     },
   },
   {

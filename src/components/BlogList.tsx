@@ -2,17 +2,16 @@
 
 import { useState } from "react";
 import type { PostMeta } from "@/lib/posts";
-import { FeaturedPost, PostCard } from "./PostCard";
+import { PostItem } from "./PostCard";
 
 export function BlogList({ posts }: { posts: PostMeta[] }) {
   const tags = Array.from(new Set(posts.flatMap((p) => p.tags)));
   const [tag, setTag] = useState<string | null>(null);
   const shown = tag ? posts.filter((p) => p.tags.includes(tag)) : posts;
-  const [first, ...rest] = shown;
 
   return (
     <>
-      {tags.length > 1 && (
+      {posts.length > 3 && tags.length > 1 && (
         <div role="group" aria-label="Filter articles" className="filters">
           <button
             type="button"
@@ -36,15 +35,10 @@ export function BlogList({ posts }: { posts: PostMeta[] }) {
         </div>
       )}
 
-      <div className="stack-16">
-        {first && <FeaturedPost post={first} />}
-        {rest.length > 0 && (
-          <div className="grid-2">
-            {rest.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
-        )}
+      <div className="post-list">
+        {shown.map((p) => (
+          <PostItem key={p.slug} post={p} />
+        ))}
       </div>
     </>
   );

@@ -48,45 +48,30 @@ export function PostCard({ post }: { post: PostMeta }) {
   );
 }
 
-/** Big card for the newest article, with a phone previewing its sections. */
-export function FeaturedPost({ post }: { post: PostMeta }) {
-  const project = post.project ? getProject(post.project) : undefined;
-  const sections = post.headings.slice(0, 6);
-
+/** Calm list row: date, title, description, tags. Used on /blog. */
+export function PostItem({ post }: { post: PostMeta }) {
   return (
-    <Link href={`/blog/${post.slug}`} className="featured-post lift">
-      <span className="featured-post-text">
-        <span className="featured-label mono">Latest article</span>
-        <span className="featured-post-title">{post.title}</span>
-        {post.description && <span className="featured-post-desc">{post.description}</span>}
-        <Meta post={post} />
-        <span className="featured-post-cta">
-          Read article <span aria-hidden>→</span>
+    <Link href={`/blog/${post.slug}`} className="post-item">
+      <span className="post-item-date">
+        {post.date && (
+          <>
+            <span className="post-item-day">{formatDate(post.date).split(" ").slice(0, 2).join(" ")}</span>
+            <span className="post-item-year mono">{post.date.slice(0, 4)}</span>
+          </>
+        )}
+      </span>
+      <span className="post-item-main">
+        <span className="post-item-title">{post.title}</span>
+        {post.description && <span className="post-item-desc">{post.description}</span>}
+        <span className="post-item-meta mono">
+          {post.tags.join(" · ")}
+          {post.tags.length > 0 && " · "}
+          {post.readingMinutes} min read
+          {post.draft && <span className="draft-badge"> Draft</span>}
         </span>
       </span>
-
-      <span className="featured-post-art" aria-hidden>
-        <span className="mini-phone">
-          <span className="mini-screen">
-            <span className="mini-island" />
-            <span className="mini-head">
-              {project && <AppIcon project={project} size={36} />}
-              <span className="mini-head-text">
-                <span className="mono">{post.readingMinutes} min read</span>
-                <strong>{project?.shortName ?? project?.name ?? "Article"}</strong>
-              </span>
-            </span>
-            <span className="mini-title">In this article</span>
-            <span className="mini-list">
-              {sections.map((h, i) => (
-                <span key={h.id} className="mini-row">
-                  <span className="mono mini-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="mini-text">{h.text}</span>
-                </span>
-              ))}
-            </span>
-          </span>
-        </span>
+      <span className="post-item-read" aria-hidden>
+        Read <span>→</span>
       </span>
     </Link>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { ArrowLeft, ArrowUpRight } from "@/components/Icons";
-import { PostCard } from "@/components/PostCard";
+import { PostItem } from "@/components/PostCard";
 import { getProject } from "@/data/projects";
 import { SITE } from "@/data/site";
 import { formatDate, getAllPosts, getPost, toMeta } from "@/lib/posts";
@@ -113,9 +113,9 @@ export default async function ArticlePage({ params }: Props) {
       {more.length > 0 && (
         <section className="container section">
           <h2 className="h3">Keep reading</h2>
-          <div className="grid-2">
+          <div className="post-list">
             {more.map((p) => (
-              <PostCard key={p.slug} post={p} />
+              <PostItem key={p.slug} post={p} />
             ))}
           </div>
         </section>
