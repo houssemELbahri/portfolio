@@ -2,27 +2,24 @@ export const SITE = {
   name: "Houssem Bahri",
   firstName: "Houssem",
   handle: "@ElBahri",
-  role: "Mobile engineer",
-  location: "Nabeul, Tunisia",
-  // Badge in the hero. Set to "" to hide it.
-  availability: "Open to freelance projects",
-  email: "", // optional: shows a mailto link on the About page
-  formspreeKey: "xoqgqqvq",
+  role: "Software engineer",
+  location: "Tunisia",
+  email: "elbahri.dev@gmail.com", // "Get in touch" and "Let's talk" open an email to this address
   description:
-    "Houssem Bahri (@ElBahri) — mobile engineer from Nabeul, Tunisia, building iOS and Android apps with React Native.",
+    "Houssem Bahri (@ElBahri) — software engineer from Tunisia, building iOS and Android apps with React Native.",
   url: "https://houssemelbahri.github.io/portfolio/",
   startYear: 2020, // first year shipping mobile apps
 };
 
 export const SOCIALS = [
-  { name: "GitHub", href: "https://github.com/houssemELbahri" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/houssem-bahri" },
-  { name: "X / Twitter", href: "https://twitter.com/el__Bahri" },
-];
+  { name: "GitHub", handle: "houssemELbahri", href: "https://github.com/houssemELbahri", icon: "github" },
+  { name: "LinkedIn", handle: "houssem-bahri", href: "https://linkedin.com/in/houssem-bahri", icon: "linkedin" },
+  { name: "X / Twitter", handle: "@el__Bahri", href: "https://twitter.com/el__Bahri", icon: "x" },
+] as const;
 
 export const NAV = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
-  { label: "Journal", href: "/journal" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];

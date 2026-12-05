@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
-import { JournalList } from "@/components/JournalList";
+import { BlogList } from "@/components/BlogList";
 import { getAllPosts, toMeta } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Journal",
+  title: "Blog",
   description:
     "Notes from building mobile apps: native modules, React Native, and devlogs from my own apps and games.",
 };
 
-export default function JournalPage() {
+export default function BlogPage() {
   const posts = getAllPosts().map(toMeta);
 
   return (
     <>
       <section className="container page-head">
-        <p className="path mono">/journal</p>
         <h1 className="display">
           Notes from the <span className="blue">build.</span>
         </h1>
@@ -26,7 +25,7 @@ export default function JournalPage() {
       </section>
       <section className="container section">
         {posts.length > 0 ? (
-          <JournalList posts={posts} />
+          <BlogList posts={posts} />
         ) : (
           <div className="card empty">
             <strong>The first articles are on the way.</strong>

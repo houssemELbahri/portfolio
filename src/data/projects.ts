@@ -38,7 +38,7 @@ export interface Project {
     npm?: string;
     github?: string;
   };
-  relatedPost?: string; // slug of a journal article
+  relatedPost?: string; // slug of a blog article
 }
 
 // Newest first. Add a project by adding an object here.
@@ -88,7 +88,6 @@ export const PROJECTS: Project[] = [
     featured: true,
     inDevelopment: true,
     links: {},
-    relatedPost: "felora-devlog-1",
   },
   {
     slug: "dineroo",
@@ -118,7 +117,6 @@ export const PROJECTS: Project[] = [
       appStore: "", // TODO: App Store link
       googlePlay: "", // TODO: Google Play link
     },
-    relatedPost: "dineroo-voice-input",
   },
   {
     slug: "react-native-swipeable-container",
@@ -150,7 +148,7 @@ export const PROJECTS: Project[] = [
     kind: "app",
     from: "10/2022",
     to: "Present",
-    company: "FullStack Ltd",
+    company: "Esperoo",
     tagline: "Scheduling, timekeeping and team management.",
     description: "Scheduling, timekeeping and team management in one app.",
     story: [
@@ -194,7 +192,7 @@ export const PROJECTS: Project[] = [
     kind: "app",
     from: "07/2022",
     to: "09/2022",
-    company: "Esperoo",
+    company: "FullStack Ltd",
     tagline: "Esports tournaments in your pocket.",
     description: "An esports app that organizes tournaments for the most renowned game titles.",
     story: ["An elite gaming app that organizes esports tournaments for the most renowned game titles."],

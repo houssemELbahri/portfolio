@@ -38,7 +38,7 @@ export function PhoneHome() {
 
         <nav aria-label="Pages" className="dock">
           <Link href="/work" aria-label="Work" className="dock-item"><GridIcon size={24} /></Link>
-          <Link href="/journal" aria-label="Journal" className="dock-item"><BookIcon size={24} /></Link>
+          <Link href="/blog" aria-label="Blog" className="dock-item"><BookIcon size={24} /></Link>
           <Link href="/about" aria-label="About" className="dock-item"><PersonIcon size={24} /></Link>
           <Link href="/about#contact" aria-label="Contact" className="dock-item dock-item-green"><ChatIcon size={24} /></Link>
         </nav>

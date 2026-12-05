@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { markdownToHtml, type Heading } from "./markdown";
 
-// Journal articles live in /content/journal as Markdown files.
-// The file name (without .md) is the URL: /journal/<file-name>.
+// Blog articles live in /content/blog as Markdown files.
+// The file name (without .md) is the URL: /blog/<file-name>.
 
-const DIR = path.join(process.cwd(), "content", "journal");
+const DIR = path.join(process.cwd(), "content", "blog");
 
 export interface PostMeta {
   slug: string;
@@ -16,11 +16,11 @@ export interface PostMeta {
   project?: string; // slug of a project in src/data/projects.ts
   draft: boolean;
   readingMinutes: number;
+  headings: Heading[];
 }
 
 export interface Post extends PostMeta {
   html: string;
-  headings: Heading[];
 }
 
 function parseFrontmatter(raw: string) {
@@ -79,6 +79,6 @@ export { formatDate } from "./format";
 
 /** Article info without the body, for lists (smaller to send to the browser). */
 export function toMeta(p: Post): PostMeta {
-  const { html: _html, headings: _headings, ...meta } = p;
+  const { html: _html, ...meta } = p;
   return meta;
 }

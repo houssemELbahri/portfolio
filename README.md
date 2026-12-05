@@ -1,6 +1,6 @@
 # Houssem Bahri — Portfolio
 
-Personal portfolio of a mobile engineer, built with **Next.js (App Router)** and **TypeScript**, exported as a static site and deployed to GitHub Pages.
+Personal portfolio of a software engineer, built with **Next.js (App Router)** and **TypeScript**, exported as a static site and deployed to GitHub Pages.
 
 ## Pages
 
@@ -9,9 +9,9 @@ Personal portfolio of a mobile engineer, built with **Next.js (App Router)** and
 | `/` | Home: the hero phone (a home screen made of my apps), stats, featured apps, latest articles |
 | `/work` | Every project, with filters (apps, games, libraries) |
 | `/work/<slug>` | One page per project, laid out like an app's store page |
-| `/journal` | The blog |
-| `/journal/<slug>` | One article |
-| `/about` | Bio, stack, hobbies and the contact form |
+| `/blog` | The blog |
+| `/blog/<slug>` | One article |
+| `/about` | Bio and contact links |
 
 ## Getting started
 
@@ -25,10 +25,9 @@ npm run build      # static export to ./out
 
 | File | What it holds |
 | --- | --- |
-| `src/data/site.ts` | Name, location, availability badge, email, Formspree key, social links |
+| `src/data/site.ts` | Name, location, availability badge, email, social links |
 | `src/data/projects.ts` | Projects (newest first): text, icon, links, highlights, screenshots |
-| `src/data/tech.ts` | Stack lists and hobbies on the About page |
-| `content/journal/*.md` | Journal articles |
+| `content/blog/*.md` | Blog articles |
 
 ### Add a project
 
@@ -42,7 +41,7 @@ screenshots: [{ src: home, caption: "Home & balance" }],
 
 ### Write an article
 
-Create a Markdown file in `content/journal/`. The file name becomes the URL (`my-post.md` → `/journal/my-post`).
+Create a Markdown file in `content/blog/`. The file name becomes the URL (`my-post.md` → `/blog/my-post`).
 
 ```md
 ---
@@ -72,5 +71,3 @@ Remove `draft: true` (or set it to `false`) to publish. Supported Markdown: `##`
 ## Deploying to GitHub Pages
 
 `.github/workflows/deploy.yml` builds and publishes on every push to `main` (Pages source: **GitHub Actions**). The workflow sets `GITHUB_PAGES=true`, which serves the site under `/portfolio`.
-
-The contact form uses [Formspree](https://formspree.io) (`src/data/site.ts → formspreeKey`).

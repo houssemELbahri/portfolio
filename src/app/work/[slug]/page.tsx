@@ -44,7 +44,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <section className="container store-head">
         <Link href="/work" className="path mono back">
-          <ArrowLeft size={14} /> /work/{project.slug}
+          <ArrowLeft size={14} /> All projects
         </Link>
 
         <div className="store-title">
@@ -137,7 +137,7 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           </div>
           {related && (
-            <Link href={`/journal/${related.slug}`} className="card related">
+            <Link href={`/blog/${related.slug}`} className="card related">
               <span className="mono muted-sm">related article</span>
               <strong>{related.title} →</strong>
             </Link>

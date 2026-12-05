@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ContactForm } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
 import { PinIcon } from "@/components/Icons";
-import { SITE, SOCIALS } from "@/data/site";
-import { ACTIVITIES, TECH_GROUPS } from "@/data/tech";
+import { Services } from "@/components/Services";
+import { SocialLinks } from "@/components/SocialLinks";
+import { Timeline } from "@/components/Timeline";
+import { SITE } from "@/data/site";
 import photo from "@/assets/houssem-klcc.jpg";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Houssem Bahri, mobile engineer from Nabeul, Tunisia — and how to get in touch.",
+  description: "About Houssem Bahri, software engineer from Tunisia — and where to find him.",
 };
 
 export default function AboutPage() {
@@ -28,12 +29,11 @@ export default function AboutPage() {
           </figcaption>
         </figure>
         <div className="about-text">
-          <p className="path mono">/about</p>
           <h1 className="display-md">
             Hi, I&apos;m {SITE.firstName}. <span className="blue">I make phones do nice things.</span>
           </h1>
           <p className="lead">
-            I&apos;m {SITE.name}, also known as {SITE.handle}, a mobile engineer living in {SITE.location}.
+            I&apos;m {SITE.name}, also known as {SITE.handle}, a software engineer based in {SITE.location}.
             I love the React ecosystem, especially for building iOS and Android apps, and I like
             contributing to the React Native community. Lately I&apos;ve been going deeper into native
             code with Turbo Modules.
@@ -41,28 +41,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container section settings">
-        {TECH_GROUPS.map((g) => (
-          <div key={g.title}>
-            <p className="settings-title mono">{g.title}</p>
-            <ul className="settings-list">
-              {g.items.map((it) => (
-                <li key={it.name}>
-                  <span>{it.name}</span>
-                  <span className="muted">{it.note}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div>
-          <p className="settings-title mono">Away from the keyboard</p>
-          <ul className="chips">
-            {ACTIVITIES.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
+      <section className="container section">
+        <div className="section-head">
+          <h2 className="h2">Experience</h2>
         </div>
+        <Timeline />
+      </section>
+
+      <section className="container section">
+        <div className="section-head">
+          <h2 className="h2">What I can help with</h2>
+          <a href="#contact" className="link-blue">
+            Let&apos;s talk →
+          </a>
+        </div>
+        <Services />
       </section>
 
       <section id="contact" className="container">
@@ -72,19 +65,16 @@ export default function AboutPage() {
               Have an app in mind? <span className="blue-light">Let&apos;s ship it.</span>
             </h2>
             <p>
-              An app idea, a freelance mission, or just want to talk React Native? Send me a message and
-              I&apos;ll get back to you.
+              An app idea, a freelance mission, or just want to talk React Native? Email me or reach
+              out on LinkedIn, X or GitHub, and I&apos;ll get back to you.
             </p>
-            {SITE.email && <a href={`mailto:${SITE.email}`}>{SITE.email}</a>}
-            <div className="contact-socials">
-              {SOCIALS.map((s) => (
-                <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.name} ↗
-                </a>
-              ))}
-            </div>
+            {SITE.email && (
+              <a href={`mailto:${SITE.email}`} className="btn btn-blue contact-mail">
+                Email me · {SITE.email}
+              </a>
+            )}
           </div>
-          <ContactForm />
+          <SocialLinks dark />
         </div>
       </section>
 

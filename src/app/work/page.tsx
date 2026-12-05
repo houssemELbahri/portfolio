@@ -12,7 +12,6 @@ export default function WorkPage() {
   return (
     <>
       <section className="container page-head">
-        <p className="path mono">/work</p>
         <h1 className="display">
           Apps, games &amp; <span className="blue">libraries.</span>
         </h1>

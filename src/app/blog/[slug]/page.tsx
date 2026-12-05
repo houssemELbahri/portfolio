@@ -23,7 +23,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: "Journal" };
+  if (!post) return { title: "Blog" };
   return {
     title: post.title,
     description: post.description,
@@ -46,8 +46,8 @@ export default async function ArticlePage({ params }: Props) {
     <>
       <article>
         <header className="article-head">
-          <Link href="/journal" className="path mono back">
-            <ArrowLeft size={14} /> /journal
+          <Link href="/blog" className="path mono back">
+            <ArrowLeft size={14} /> All articles
           </Link>
           <div className="tags mono">
             {post.tags.map((t, i) => (

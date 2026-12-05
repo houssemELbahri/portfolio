@@ -1,6 +1,6 @@
-// A small Markdown → HTML converter for journal articles (no extra dependency).
+// A small Markdown → HTML converter for blog articles (no extra dependency).
 // Supports: ## headings, paragraphs, **bold**, *italic*, `code`, [links](url),
-// ![images](url), > quotes, - / 1. lists, ``` fenced code ```, --- rules.
+// ![images](url), > quotes, - / 1. lists, ``` fenced code ```, --- rules, | tables |.
 
 function escapeHtml(s: string) {
   return s
@@ -105,6 +105,20 @@ export function markdownToHtml(md: string): { html: string; headings: Heading[] 
       continue;
     }
 
+    if (/^\|.*\|\s*$/.test(line) && i + 1 < lines.length && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1])) {
+      const cells = (row: string) =>
+        row.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const head = cells(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && /^\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      out.push(
+        `<div class="table-wrap"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead>` +
+          `<tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      );
+      continue;
+    }
+
     if (/^\s*[-*]\s+/.test(line) || /^\s*\d+\.\s+/.test(line)) {
       const ordered = /^\s*\d+\.\s+/.test(line);
       const re = ordered ? /^\s*\d+\.\s+/ : /^\s*[-*]\s+/;
@@ -120,7 +134,7 @@ export function markdownToHtml(md: string): { html: string; headings: Heading[] 
     while (
       i < lines.length &&
       !/^\s*$/.test(lines[i]) &&
-      !/^(```|#{2,4}\s|>|\s*[-*]\s+|\s*\d+\.\s+|-{3,}\s*$)/.test(lines[i])
+      !/^(```|#{2,4}\s|>|\||\s*[-*]\s+|\s*\d+\.\s+|-{3,}\s*$)/.test(lines[i])
     ) {
       para.push(lines[i++]);
     }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { PostMeta } from "@/lib/posts";
 import { FeaturedPost, PostCard } from "./PostCard";
 
-export function JournalList({ posts }: { posts: PostMeta[] }) {
+export function BlogList({ posts }: { posts: PostMeta[] }) {
   const tags = Array.from(new Set(posts.flatMap((p) => p.tags)));
   const [tag, setTag] = useState<string | null>(null);
   const shown = tag ? posts.filter((p) => p.tags.includes(tag)) : posts;
