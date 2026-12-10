@@ -82,16 +82,16 @@ export const PROJECTS: Project[] = [
     tagline: "A cozy island resort simulation game.",
     description: "A cozy island resort simulation game for mobile.",
     technologies: ["React Native", "Expo", "React Native Skia", "Supabase", "RevenueCat"],
-    platforms: ["iOS"],
+    platforms: ["iOS", "Android"],
     category: "Simulation game",
     role: "Design & development",
     image: felora,
     tint: "#FDE7D6",
     featured: true,
     nowBuilding: true,
-    comingSoon: "Android coming soon",
     links: {
       appStore: "https://apps.apple.com/tn/app/felora-cozy-island-resort/id6837716490",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.houssem.felora",
     },
   },
   {
