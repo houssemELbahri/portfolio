@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import wingfall from "@/assets/projects/wingfall.webp";
 import dineroo from "@/assets/projects/dineroo.webp";
 import felora from "@/assets/projects/felora.webp";
 import esperoo from "@/assets/projects/esperoo.webp";
@@ -46,6 +47,32 @@ export interface Project {
 // Newest first. Add a project by adding an object here.
 export const PROJECTS: Project[] = [
   {
+    slug: "wingfall",
+    name: "Wingfall: Retro Sky Shooter",
+    shortName: "Wingfall",
+    kind: "game",
+    from: "10/2026",
+    to: "Present",
+    company: "Personal",
+    tagline: "A retro vertical shoot 'em up for iPhone.",
+    description:
+      "A retro vertical shoot 'em up: fly a fighter jet through waves of enemies up to the final boss. Built natively in Swift with SpriteKit.",
+    story: [
+      "Wingfall is a vertical shoot 'em up in the style of old console arcade games. You fly a fighter jet, take on waves of small enemies up to the final boss, then move on to the next level.",
+      "I designed and built it natively in Swift with SpriteKit, from the first idea to the App Store release.",
+    ],
+    technologies: ["Swift", "SpriteKit"],
+    platforms: ["iOS"],
+    category: "Arcade game",
+    role: "Design & development",
+    image: wingfall,
+    tint: "#DCE6F5",
+    nowBuilding: true,
+    links: {
+      appStore: "https://apps.apple.com/tn/app/wingfall-retro-sky-shooter/id6839746929",
+    },
+  },
+  {
     slug: "react-native-device-health",
     name: "react-native-device-health",
     shortName: "device-health",
@@ -55,11 +82,11 @@ export const PROJECTS: Project[] = [
     company: "Open source",
     tagline: "A React Native native module, built from scratch.",
     description:
-      "A native module built from scratch with Turbo Modules: Objective-C++ on iOS, Kotlin on Android.",
+      "A native module built from scratch with Turbo Modules: Swift on iOS, Kotlin on Android.",
     story: [
-      "A React Native native module built from scratch with the New Architecture (Turbo Modules), with native code in Objective-C++ on iOS and Kotlin on Android.",
+      "A React Native native module built from scratch with the New Architecture (Turbo Modules), with native code in Swift (behind an Objective-C++ bridge) on iOS and Kotlin on Android.",
     ],
-    technologies: ["React Native", "Turbo Modules", "TypeScript", "Objective-C++", "Kotlin"],
+    technologies: ["React Native", "Turbo Modules", "TypeScript", "Swift", "Objective-C++", "Kotlin"],
     platforms: ["npm"],
     category: "Open-source library",
     role: "Author & maintainer",
@@ -88,7 +115,6 @@ export const PROJECTS: Project[] = [
     image: felora,
     tint: "#FDE7D6",
     featured: true,
-    nowBuilding: true,
     links: {
       appStore: "https://apps.apple.com/tn/app/felora-cozy-island-resort/id6837716490",
       googlePlay: "https://play.google.com/store/apps/details?id=com.houssem.felora",
@@ -117,7 +143,6 @@ export const PROJECTS: Project[] = [
     role: "Design & development",
     image: dineroo,
     tint: "#E9F0DF",
-    featured: true,
     links: {
       appStore: "https://apps.apple.com/tn/app/dineroo/id6765946695",
       googlePlay: "https://play.google.com/store/apps/details?id=com.elbahri.dineroo",
@@ -159,11 +184,12 @@ export const PROJECTS: Project[] = [
     story: [
       "Esperoo, with its companion app Esperoo Pointeuse, offers a complete solution for scheduling, timekeeping and team management.",
     ],
-    technologies: ["React Native", "TypeScript", "MobX"],
+    technologies: ["React Native", "TypeScript", "Redux Toolkit", "Sentry", "Matomo"],
     platforms: ["iOS", "Android"],
     category: "Business",
     image: esperoo,
     tint: "#E5EBFF",
+    featured: true,
     links: {
       appStore: "https://apps.apple.com/app/id1542651708",
       googlePlay: "https://play.google.com/store/apps/details?id=io.aurax.esperoo",
@@ -180,7 +206,7 @@ export const PROJECTS: Project[] = [
     tagline: "The time clock for Esperoo teams.",
     description: "The time-clock companion app to Esperoo, for recording clock-ins and clock-outs.",
     story: ["The time-clock companion app to Esperoo, used by teams to record clock-ins and clock-outs."],
-    technologies: ["React Native", "TypeScript", "MobX"],
+    technologies: ["React Native", "TypeScript", "Redux Toolkit", "Sentry", "Matomo"],
     platforms: ["iOS", "Android"],
     category: "Business",
     image: pointeuse,
@@ -224,7 +250,7 @@ export const PROJECTS: Project[] = [
     story: [
       "AuditTab runs technical quality and safety audits, manages defect rework requests, and tracks non-conformance costs and action plans on web and mobile.",
     ],
-    technologies: ["React Native", "TypeScript", "MobX"],
+    technologies: ["React Native", "TypeScript", "MobX", "LogRocket", "Crashlytics"],
     platforms: ["iOS", "Android"],
     category: "Business",
     image: auditTab,
